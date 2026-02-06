@@ -1,49 +1,72 @@
-body { font-family: 'Times New Roman', serif; background-color: #f0f2f5; margin: 0; padding: 15px; }
-.editor-container { max-width: 800px; margin: 0 auto 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.full-width { grid-column: span 2; }
-input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-button { width: 100%; background: #006400; color: white; padding: 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+/* জেনারেল স্টাইল */
+body { font-family: 'Times New Roman', serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
 
-/* ২য় পেজ বন্ধ এবং লুক উন্নত করার মেইন অংশ */
+/* ইনপুট প্যানেল */
+.editor-container { 
+    max-width: 850px; margin: 0 auto 30px; background: white; 
+    padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-width { grid-column: span 2; }
+input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+button { 
+    width: 100%; background: #006400; color: white; padding: 15px; 
+    border: none; border-radius: 6px; font-size: 16px; font-weight: bold; 
+    cursor: pointer; margin-top: 15px; transition: 0.3s;
+}
+button:hover { background: #004d00; }
+
+/* কভার পেজ ডিজাইন (A4 ফিক্সড) */
 #cover-page {
     width: 210mm;
-    height: 296mm;
+    height: 296mm; /* ২য় পেজ ঠেকানোর জন্য ২ মিমি কমানো হয়েছে */
     background: white;
     margin: 0 auto;
-    padding: 15mm 20mm; /* মার্জিন বাড়ানো হয়েছে প্রফেশনাল লুকের জন্য */
+    padding: 15mm 20mm;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* এটি ফাঁকা জায়গাগুলোকে সমানভাবে বণ্টন করবে */
+    justify-content: space-between; /* কন্টেন্ট সমানভাবে পেজে ছড়িয়ে দিবে */
     position: relative;
     overflow: hidden;
 }
 
+/* হেডার সেকশন */
 .header { text-align: center; }
 .logo-box { height: 45mm; margin-bottom: 5mm; display: flex; justify-content: center; }
 #preview-logo { height: 100%; width: auto; object-fit: contain; }
 
-.uni-name { font-size: 20pt; font-weight: bold; line-height: 1.2; margin-bottom: 2mm; }
-.dept-name-header { font-size: 16pt; font-weight: bold; text-transform: uppercase; }
+.uni-name { font-size: 21pt; font-weight: bold; line-height: 1.2; margin-bottom: 2mm; }
+.dept-name-header { 
+    font-size: 16pt; font-weight: bold; text-transform: uppercase; 
+    white-space: nowrap; /* এক লাইনে নাম নিশ্চিত করতে */
+}
 
+/* রিপোর্ট টাইটেল */
 .report-title-container { text-align: center; margin: 10mm 0; }
-.report-title { font-size: 34pt; font-weight: bold; text-decoration: underline; text-underline-offset: 6px; }
+.report-title { 
+    font-size: 34pt; font-weight: bold; text-decoration: underline; 
+    text-underline-offset: 6px; 
+}
 
-/* তথ্য সেকশন */
-.info-section { width: 100%; font-size: 17pt; line-height: 2; }
-.info-row { display: flex; margin-bottom: 2mm; }
-.label-cell { width: 65mm; flex-shrink: 0; }
+/* ইনফরমেশন সেকশন (মাঝখানের ফাঁকা জায়গা নিয়ন্ত্রণ) */
+.info-section { 
+    width: 100%; font-size: 17pt; line-height: 1.8; 
+    flex-grow: 0.5; /* ফাঁকা জায়গা কমাতে এটি সহায়ক */
+}
+.info-row { display: flex; margin-bottom: 3mm; }
+.label-cell { width: 65mm; flex-shrink: 0; font-weight: normal; }
 .dots-cell { width: 10mm; text-align: center; font-weight: bold; }
-.value-cell { flex-grow: 1; border-bottom: 1px dotted #ccc; } /* দেখতে সুন্দর করার জন্য হালকা ডট লাইন */
+.value-cell { flex-grow: 1; border-bottom: 1px dotted #ddd; } /* প্রফেশনাল লুকের জন্য ডটেড লাইন */
 
-/* ফুটার এরিয়া */
-.footer-area { width: 100%; margin-top: 10mm; }
+/* ফুটার সেকশন (বক্স ডিজাইন) */
+.footer-area { width: 100%; margin-top: 5mm; margin-bottom: 10mm; }
 .footer-labels { display: flex; justify-content: space-between; margin-bottom: 5px; }
 .footer-labels span { font-weight: bold; font-size: 16pt; text-decoration: underline; width: 48%; text-align: center; }
 
-.footer-table { width: 100%; border: 2pt solid black; display: flex; min-height: 45mm; }
-.footer-col { width: 50%; padding: 6mm; font-size: 14pt; line-height: 1.8; box-sizing: border-box; }
+.footer-table { width: 100%; border: 2pt solid black; display: flex; min-height: 42mm; }
+.footer-col { width: 50%; padding: 6mm; font-size: 14pt; line-height: 1.6; box-sizing: border-box; }
 .left-border { border-right: 2pt solid black; }
 
+/* প্রিন্ট করার সময় সেটিংস প্যানেল হাইড করা */
 @media print { .editor-container { display: none; } }
